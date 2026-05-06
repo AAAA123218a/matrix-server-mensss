@@ -1,0 +1,123 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MimicMenu"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local GreenFrame = Instance.new("Frame")
+GreenFrame.Size = UDim2.new(0, 600, 0, 260)
+GreenFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+GreenFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+GreenFrame.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+GreenFrame.BorderSizePixel = 0
+GreenFrame.Parent = ScreenGui
+GreenFrame.Active = true
+
+local Stroke = Instance.new("UIStroke")
+Stroke.Thickness = 3
+Stroke.Color = Color3.fromRGB(0, 120, 0)
+Stroke.Parent = GreenFrame
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 20)
+Corner.Parent = GreenFrame
+
+local White = Instance.new("Frame")
+White.Size = UDim2.new(1, -40, 1, -80)
+White.Position = UDim2.new(0, 20, 0, 50)
+White.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+White.BorderSizePixel = 0
+White.Parent = GreenFrame
+
+local WhiteCorner = Instance.new("UICorner")
+WhiteCorner.CornerRadius = UDim.new(0, 16)
+WhiteCorner.Parent = White
+
+local WhiteStroke = Instance.new("UIStroke")
+WhiteStroke.Thickness = 2
+WhiteStroke.Color = Color3.fromRGB(180, 180, 180)
+WhiteStroke.Parent = White
+
+local ButtonHolder = Instance.new("Frame")
+ButtonHolder.Size = UDim2.new(0, 90, 0, 40)
+ButtonHolder.Position = UDim2.new(1, -10, 0, 10)
+ButtonHolder.AnchorPoint = Vector2.new(1, 0)
+ButtonHolder.BackgroundTransparency = 1
+ButtonHolder.Parent = GreenFrame
+
+local Layout = Instance.new("UIListLayout")
+Layout.FillDirection = Enum.FillDirection.Horizontal
+Layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+Layout.Padding = UDim.new(0, 8)
+Layout.Parent = ButtonHolder
+
+local MinBtn = Instance.new("Frame")
+MinBtn.Size = UDim2.new(0, 34, 0, 34)
+MinBtn.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+MinBtn.Parent = ButtonHolder
+
+local MinCorner = Instance.new("UICorner")
+MinCorner.CornerRadius = UDim.new(1, 0)
+MinCorner.Parent = MinBtn
+
+local MinText = Instance.new("TextLabel")
+MinText.Size = UDim2.new(1, 0, 1, 0)
+MinText.BackgroundTransparency = 1
+MinText.Text = "-"
+MinText.TextScaled = true
+MinText.TextColor3 = Color3.new(0, 0, 0)
+MinText.Font = Enum.Font.GothamBold
+MinText.Parent = MinBtn
+
+local MinClick = Instance.new("TextButton")
+MinClick.Size = UDim2.new(1,0,1,0)
+MinClick.BackgroundTransparency = 1
+MinClick.Text = ""
+MinClick.Parent = MinBtn
+
+local CloseBtn = Instance.new("Frame")
+CloseBtn.Size = UDim2.new(0, 34, 0, 34)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(220, 0, 0)
+CloseBtn.Parent = ButtonHolder
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(1, 0)
+CloseCorner.Parent = CloseBtn
+
+local CloseText = Instance.new("TextLabel")
+CloseText.Size = UDim2.new(1, 0, 1, 0)
+CloseText.BackgroundTransparency = 1
+CloseText.Text = "X"
+CloseText.TextScaled = true
+CloseText.TextColor3 = Color3.new(1, 1, 1)
+CloseText.Font = Enum.Font.GothamBold
+CloseText.Parent = CloseBtn
+
+local CloseClick = Instance.new("TextButton")
+CloseClick.Size = UDim2.new(1,0,1,0)
+CloseClick.BackgroundTransparency = 1
+CloseClick.Text = ""
+CloseClick.Parent = CloseBtn
+
+local minimized = false
+
+MinClick.MouseButton1Click:Connect(function()
+	minimized = not minimized
+	if minimized then
+		White.Visible = false
+		GreenFrame:TweenSize(UDim2.new(0, 600, 0, 70), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.25, true)
+	else
+		GreenFrame:TweenSize(UDim2.new(0, 600, 0, 260), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.25, true)
+		task.wait(0.2)
+		White.Visible = true
+	end
+end)
+
+CloseClick.MouseButton1Click:Connect(function()
+	local t = TweenService:Create(GreenFrame, TweenInfo.new(0.25), {BackgroundTransparency = 1})
+	t:Play()
+	task.wait(0.25)
+	ScreenGui:Destroy()
+end)
